@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore thoughtfully chosen essentials for modern everyday living.">
+  <title>NOVA | Everyday, elevated.</title>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#home">Skip to content</a>
+  <div class="announcement">Thoughtfully selected. Made for everyday living. <a href="#shop" data-category="All">Discover the collection <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+  <header class="site-header sticky-top">
+    <nav class="container page-container navbar navbar-expand-lg" aria-label="Main navigation">
+      <a class="brand navbar-brand" href="#home" data-brand>NOVA</a>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-lg-auto">
+          <li class="nav-item"><a class="nav-link active" href="#home" aria-current="page">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#shop" data-category="All">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="header-actions">
+        <button class="icon-button" type="button" data-panel="search" aria-label="Search products"><i class="bi bi-search"></i></button>
+        <button class="icon-button" type="button" data-panel="wishlist" aria-label="Open wishlist"><i class="bi bi-heart"></i><span id="wishlistCount" class="wishlist-count" hidden>0</span></button>
+        <button class="icon-button cart-button" type="button" data-panel="cart" aria-label="Open cart, 0 items"><i class="bi bi-bag"></i><span class="cart-count">0</span></button>
+        <button class="navbar-toggler icon-button" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><i class="bi bi-list"></i></button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container page-container">
+        <div class="row g-0 align-items-stretch hero-grid">
+          <div class="col-lg-6 hero-copy">
+            <p class="eyebrow"><span></span> THE EVERYDAY COLLECTION</p>
+            <h1 id="hero-title">Everyday,<br><em>elevated.</em></h1>
+            <p class="hero-description">Discover considered essentials that bring a little more beauty, purpose, and simplicity to the way you live.</p>
+            <div class="hero-buttons">
+              <a class="btn btn-dark" href="#shop" data-category="All">Shop Now <i class="bi bi-arrow-up-right"></i></a>
+              <a class="btn btn-outline-dark" href="#categories">Explore Collection</a>
+            </div>
+          </div>
+          <div class="col-lg-6 hero-image">
+            <img src="assets/images/hero.jpg" alt="Warm minimalist living room with a sculptural cream lounge chair and natural materials" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" class="section-space" aria-labelledby="category-title">
+      <div class="container page-container">
+        <div class="section-heading"><div><p class="eyebrow"><span></span> FIND YOUR ESSENTIALS</p><h2 id="category-title">Shop by Category</h2></div><p>Thoughtfully curated for every part of your day.</p></div>
+        <div class="row g-3 g-lg-4" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section id="shop" class="section-space featured-section" aria-labelledby="featured-title">
+      <div class="container page-container">
+        <div class="section-heading"><div><p class="eyebrow"><span></span> CURATED FAVORITES</p><h2 id="featured-title">Featured Products</h2></div><button type="button" class="text-link" data-category="All">View all products <i class="bi bi-arrow-right"></i></button></div>
+        <div id="filterInfo" class="filter-info" hidden><span id="filterLabel"></span><button type="button" class="text-link" data-category="All">Clear filter <i class="bi bi-x"></i></button></div>
+        <div class="row g-3 g-lg-4" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section id="about" class="section-space about-section" aria-labelledby="promo-title">
+      <div class="container page-container">
+        <div class="row g-0 promo-grid">
+          <div class="col-lg-6 promo-image"><img src="assets/images/promo.jpg" alt="Handcrafted ceramic objects and linen on a sunlit wooden console" loading="lazy"></div>
+          <div class="col-lg-6 promo-copy">
+            <p class="eyebrow"><span></span> A MORE CONSIDERED LIFE</p>
+            <h2 id="promo-title">Less, but <em>better.</em></h2>
+            <p>We believe the things you surround yourself with should feel as good as they look. Explore beautiful, functional pieces for the moments that matter.</p>
+            <a class="btn btn-light" href="#shop" data-category="All">Discover More <i class="bi bi-arrow-up-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter" class="newsletter" aria-labelledby="newsletter-title">
+      <div class="container page-container newsletter-inner">
+        <div><p class="eyebrow"><span></span> STAY IN THE KNOW</p><h2 id="newsletter-title">A little inspiration.</h2><p>New arrivals, curated edits, and exclusive updates. Straight to your inbox.</p></div>
+        <form id="newsletterForm" novalidate>
+          <label for="newsletterEmail" class="visually-hidden">Email address</label>
+          <div class="newsletter-fields"><input type="email" id="newsletterEmail" class="form-control" placeholder="Enter your email address" autocomplete="email" required aria-describedby="newsletterMessage"><button type="submit" class="btn btn-dark">Subscribe <i class="bi bi-arrow-right"></i></button></div>
+          <p class="form-message" id="newsletterMessage" role="status" aria-live="polite">Join our community for occasional updates.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer id="contact" class="site-footer">
+    <div class="container page-container">
+      <div class="row g-4 footer-top">
+        <div class="col-lg-4 col-md-6"><a href="#home" class="brand footer-brand" data-brand>NOVA</a><p>Thoughtfully chosen essentials for a modern, everyday life.</p><div class="social-links"><button type="button" class="icon-button" data-info="instagram" aria-label="Instagram"><i class="bi bi-instagram"></i></button><button type="button" class="icon-button" data-info="facebook" aria-label="Facebook"><i class="bi bi-facebook"></i></button><button type="button" class="icon-button" data-info="pinterest" aria-label="Pinterest"><i class="bi bi-pinterest"></i></button></div></div>
+        <div class="col-6 col-md-3 col-lg-2"><h3>Explore</h3><ul><li><a href="#home">Home</a></li><li><a href="#shop" data-category="All">Shop</a></li><li><a href="#categories">Categories</a></li><li><a href="#about">About us</a></li></ul></div>
+        <div class="col-6 col-md-3 col-lg-3"><h3>Customer Care</h3><ul><li><button data-info="shipping">Shipping &amp; delivery</button></li><li><button data-info="returns">Returns &amp; exchanges</button></li><li><button data-info="faq">Frequently asked questions</button></li><li><button data-info="contact">Contact us</button></li></ul></div>
+        <div class="col-lg-3"><h3>Get in touch</h3><p>Have a question? We’re here to help.</p><button class="text-link" data-info="contact">Contact our team <i class="bi bi-arrow-right"></i></button></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> <span data-brand>NOVA</span>. All rights reserved.</span><div><button data-info="privacy">Privacy Policy</button><button data-info="terms">Terms of Use</button></div></div>
+    </div>
+  </footer>
+
+  <aside class="offcanvas offcanvas-end" tabindex="-1" id="storePanel" aria-labelledby="panelTitle">
+    <div class="offcanvas-header"><h2 class="offcanvas-title" id="panelTitle"></h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close panel"></button></div>
+    <div class="offcanvas-body" id="panelBody"></div>
+  </aside>
+  <div class="modal fade" id="storeModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="modalTitle"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close preview"></button></div><div class="modal-body" id="modalBody"></div></div></div>
+  </div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="storeToast" class="toast align-items-center" role="status" aria-live="polite" aria-atomic="true"><div class="d-flex"><div id="toastText" class="toast-body"></div><button class="btn-close me-2 m-auto" type="button" data-bs-dismiss="toast" aria-label="Dismiss message"></button></div></div></div>
+</body>
+</html>
