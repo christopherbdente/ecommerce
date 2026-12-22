@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-app="shop">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6f0"><title>Ecommerce System | Considered essentials</title>
+<script src="js/theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/vendor/bootstrap.min.css"><link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css"><link rel="stylesheet" href="css/storefront.css"><link rel="stylesheet" href="css/storefront-polish.css?v=3"><link rel="stylesheet" href="css/theme.css?v=2">
+</head>
+<body>
+<div class="announcement">Complimentary shipping on orders over $150 <span>·</span> Thoughtfully made, beautifully kept</div>
+<header class="store-header">
+  <div class="store-header-inner">
+    <button id="store-menu-toggle" class="store-icon mobile-menu" aria-label="Open menu" aria-expanded="false"><i class="bi bi-list"></i></button>
+    <a class="store-logo" href="#home" aria-label="Ecommerce System home">Ecommerce<small>SYSTEM</small></a>
+    <nav id="store-nav" class="store-nav" aria-label="Store navigation"><button id="store-menu-close" class="store-icon mobile-close" aria-label="Close menu"><i class="bi bi-x-lg"></i></button><a href="#home" data-nav="home">Home</a><a href="#shop" data-nav="shop">Shop</a><a href="#categories" data-nav="categories">Categories</a><a href="#new" data-nav="new">New Arrivals</a><a href="#collections" data-nav="collections">Collections</a></nav>
+    <div class="store-actions"><button type="button" class="store-icon" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><i class="bi bi-moon-stars"></i></button><button id="store-search-toggle" class="store-icon" aria-label="Search products"><i class="bi bi-search"></i></button><a class="store-icon" href="#account" aria-label="My account"><i class="bi bi-person"></i></a><a class="store-icon" href="#wishlist" aria-label="Wishlist"><i class="bi bi-heart"></i><span id="wishlist-count" class="action-count" hidden></span></a><a class="store-icon" href="#cart" aria-label="Shopping cart"><i class="bi bi-bag"></i><span id="cart-count" class="action-count" hidden></span></a></div>
+  </div>
+  <form id="store-search-panel" class="store-search-panel" hidden><label for="store-search-input">Search the collection</label><div><i class="bi bi-search"></i><input type="search" id="store-search-input" placeholder="What are you looking for?" autocomplete="off"><button type="submit">Search <i class="bi bi-arrow-right"></i></button></div></form>
+</header>
+<button id="store-nav-backdrop" class="store-nav-backdrop" aria-label="Close menu" hidden></button>
+<main id="store-main"></main>
+<footer class="store-footer"><div class="footer-inner"><div class="footer-brand"><a class="store-logo" href="#home">Ecommerce<small>SYSTEM</small></a><p>Thoughtfully chosen pieces for the art of everyday living.</p></div><div><h3>Explore</h3><a href="#shop">Shop all</a><a href="#new">New arrivals</a><a href="#collections">Collections</a><a href="#categories">Categories</a></div><div><h3>Customer care</h3><a href="#account">My account</a><a href="#orders">My orders</a><a href="#wishlist">Wishlist</a><a href="#cart">Shopping bag</a></div><div><h3>Stay in touch</h3><p>Notes on new collections and considered living.</p><form id="footer-newsletter" class="footer-newsletter"><input type="email" placeholder="Your email address" aria-label="Email for newsletter" required><button aria-label="Subscribe"><i class="bi bi-arrow-right"></i></button></form></div></div><div class="footer-bottom"><span>© <span id="store-year"></span> Ecommerce System</span><span>Designed for the everyday extraordinary</span></div></footer>
+<div class="modal fade" id="quick-modal" tabindex="-1" aria-labelledby="quick-title"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="quick-title"></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body" id="quick-body"></div></div></div></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="store-toast" class="toast" role="status" aria-live="polite"><div class="toast-body"><i class="bi bi-check-circle"></i><span id="store-toast-text"></span><button class="btn-close ms-auto" data-bs-dismiss="toast" aria-label="Close"></button></div></div></div>
+<script src="assets/vendor/bootstrap.bundle.min.js"></script><script src="js/catalog.js?v=7"></script><script src="js/storefront.js?v=8"></script>
+</body></html>

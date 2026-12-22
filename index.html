@@ -1,30 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-app="admin">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f3">
-  <title>Maison | Store Dashboard</title>
+  <title>Ecommerce System | Dashboard</title>
+  <script src="js/theme.js?v=1"></script>
   <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/dashboard.css?v=7">
   <link rel="stylesheet" href="css/catalog.css">
   <link rel="stylesheet" href="css/orders.css">
   <link rel="stylesheet" href="css/customers.css">
+  <link rel="stylesheet" href="css/merchandising.css">
+  <link rel="stylesheet" href="css/theme.css?v=3">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-      <a class="brand" href="#dashboard" aria-label="Maison dashboard">
+      <button type="button" class="icon-button sidebar-close" id="sidebar-close" aria-label="Close sidebar"><i class="bi bi-x-lg"></i></button>
+      <a class="brand brand-system" href="#dashboard" aria-label="Ecommerce System dashboard">
         <span class="brand-mark"><i class="bi bi-flower1"></i></span>
-        <span><strong>maison<span class="brand-period">.</span></strong><small>STORE MANAGEMENT</small></span>
+        <span><strong>Ecommerce</strong><small>SYSTEM</small></span>
       </a>
-      <div class="store-switch">
-        <div class="store-avatar">M</div>
-        <div><strong>Maison Atelier</strong><small>Flagship store</small></div>
-        <button class="icon-button store-selector" aria-label="Store information" data-bs-toggle="dropdown"><i class="bi bi-chevron-expand"></i></button>
-        <ul class="dropdown-menu"><li><span class="dropdown-item-text"><i class="bi bi-check2 me-2"></i>Maison Atelier</span></li></ul>
-      </div>
       <div class="nav-label">WORKSPACE</div>
       <nav class="sidebar-nav">
         <a href="#dashboard" data-page="dashboard" class="nav-item active" aria-current="page"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
@@ -41,18 +39,15 @@
         <span class="status-dot"></span><span>Store is live</span><i class="bi bi-arrow-up-right"></i>
       </div>
     </aside>
-    <button class="sidebar-overlay" id="sidebar-overlay" aria-label="Close navigation"></button>
+    <button type="button" class="sidebar-overlay" id="sidebar-overlay" aria-label="Close navigation"></button>
     <div class="main-shell">
       <header class="topbar">
         <div class="topbar-left">
-          <button id="sidebar-toggle" class="icon-button menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar"><i class="bi bi-list"></i></button>
+          <button type="button" id="sidebar-toggle" class="icon-button menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar"><i class="bi bi-list"></i></button>
           <div class="breadcrumb-line"><span>Workspace</span><i class="bi bi-chevron-right"></i><strong id="breadcrumb-current">Dashboard</strong></div>
         </div>
         <div class="topbar-right">
-          <div class="search-wrap">
-            <i class="bi bi-search"></i><input id="global-search" type="search" placeholder="Search anything..." aria-label="Search store" autocomplete="off"><kbd>⌘ K</kbd>
-            <div id="search-results" class="search-results" hidden></div>
-          </div>
+          <button type="button" class="theme-toggle admin-theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><i class="bi bi-moon-stars"></i></button>
           <div class="dropdown">
             <button class="icon-button notification-button" id="notification-button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications"><i class="bi bi-bell"></i><span class="notification-dot"></span></button>
             <div class="dropdown-menu dropdown-menu-end notification-menu"><div class="dropdown-heading"><strong>Notifications</strong><button class="text-button" id="mark-read">Mark all read</button></div><div id="notification-list"></div></div>
@@ -94,7 +89,7 @@
               <a class="product-footer" href="#products">View all products <i class="bi bi-arrow-right"></i></a>
             </section>
           </div>
-          <footer class="main-footer"><span>© <span id="year"></span> Maison Atelier</span><span>Store dashboard</span></footer>
+          <footer class="main-footer"><span>© <span id="year"></span> Ecommerce System</span><span>Store dashboard</span></footer>
         </section>
         <section id="section-page" hidden></section>
       </main>
@@ -128,12 +123,14 @@
       </div>
     </div>
   </div>
+  <div class="modal fade" id="merch-modal" tabindex="-1" aria-labelledby="merch-title"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header catalog-modal-header"><h2 class="modal-title" id="merch-title"></h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body" id="merch-body"></div><div class="modal-footer" id="merch-footer"></div></div></div></div>
   <div id="order-print"></div>
   <div class="toast-container position-fixed bottom-0 end-0 p-3"><div class="toast" id="app-toast" role="status" aria-live="polite"><div class="toast-body"><i class="bi bi-check-circle me-2"></i><span id="toast-message"></span><button type="button" class="btn-close ms-auto" data-bs-dismiss="toast" aria-label="Close"></button></div></div></div>
   <script src="assets/vendor/bootstrap.bundle.min.js"></script>
-  <script src="js/catalog.js"></script>
-  <script src="js/orders.js"></script>
+  <script src="js/catalog.js?v=7"></script>
+  <script src="js/orders.js?v=7"></script>
   <script src="js/customers.js"></script>
-  <script src="js/dashboard.js"></script>
+  <script src="js/merchandising.js?v=7"></script>
+  <script src="js/dashboard.js?v=7"></script>
 </body>
 </html>

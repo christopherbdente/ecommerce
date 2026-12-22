@@ -112,9 +112,9 @@ function renderProducts() {
   $('#best-products').innerHTML=[...products].sort((a,b)=>b.sold-a.sold).slice(0,4).map(product=>`<a class="product-row" href="#products" data-product="${product.id}">${productPhoto(product)}<span class="product-info"><strong>${escapeHTML(product.name)}</strong><small>${escapeHTML(categoryName(product.categoryId))}</small></span><span class="product-price"><strong>${money(product.price)}</strong><small>${product.sold} sold</small></span></a>`).join('');
 }
 function renderNotifications() {
-  const lowStock = [...products].sort((a,b)=>a.stock-b.stock).find(product=>product.status==='Active' && product.stock>0 && product.stock<=15);
+  const lowStock = [...products].sort((a,b)=>a.stock-b.stock).find(product=>product.status==='Active' && product.stock>0 && product.stock<=stockMinimum(product));
   const lowStockNotice = lowStock ? `<div class="notification-row"><i class="bi bi-box-seam"></i><div><strong>Low stock alert</strong><small>${escapeHTML(lowStock.name)} has ${number(lowStock.stock)} units left</small></div></div>` : '';
-  $('#notification-list').innerHTML = notificationsRead ? '<div class="empty-state">You’re all caught up.</div>' : '<div class="notification-row"><i class="bi bi-bag-check"></i><div><strong>New order #MA-1048</strong><small>Olivia Carter placed an order · Today</small></div></div>'+lowStockNotice;
+  $('#notification-list').innerHTML = notificationsRead ? '<div class="empty-state">You’re all caught up.</div>' : '<div class="notification-row"><i class="bi bi-bag-check"></i><div><strong>New order #EC-1048</strong><small>Olivia Carter placed an order · Today</small></div></div>'+lowStockNotice;
   $('.notification-dot').hidden=notificationsRead;
 }
 function detailRow(label,value) {return '<div class="detail-row"><span>'+label+'</span><strong>'+value+'</strong></div>';}
@@ -127,8 +127,7 @@ function showProduct(id) {
 }
 
 const descriptions={products:'Browse and manage your product catalog.',categories:'Organize products into collections.',orders:'Review and manage your customer orders.',customers:'Get to know your store’s customers.',inventory:'Monitor stock levels across your catalog.',discounts:'Manage promotional offers for your store.',settings:'Manage your store and account preferences.'};
-const discounts=[{code:'WELCOME10',offer:'10% off',usage:86,status:'Active'},{code:'ATELIER20',offer:'20% off',usage:24,status:'Active'},{code:'HOLIDAY15',offer:'15% off',usage:112,status:'Expired'}];
-let storeSettings={name:'Maison Atelier',email:'hello@maisonatelier.com',currency:'USD'};
+let storeSettings={name:'Ecommerce System',email:'hello@ecommercesystem.com',currency:'USD'};
 
 function renderSection() {
   if (activePage==='products') {
@@ -143,6 +142,14 @@ function renderSection() {
     renderOrderManagement();
     return;
   }
+  if (activePage==='inventory') {
+    renderInventory();
+    return;
+  }
+  if (activePage==='discounts') {
+    renderDiscounts();
+    return;
+  }
   if (activePage==='customers') {
     renderCustomerManagement();
     return;
@@ -153,7 +160,7 @@ function renderSection() {
   const content=$('#section-content');
   if(activePage==='settings'){
     content.innerHTML=`<form class="panel settings-form" id="settings-form"><h2 class="fs-5 mb-3">Store details</h2><label for="store-name">Store name</label><input id="store-name" required value="${escapeHTML(storeSettings.name)}"><label for="store-email">Contact email</label><input id="store-email" type="email" required value="${escapeHTML(storeSettings.email)}"><label for="store-currency">Currency</label><select id="store-currency"><option value="USD">USD — US Dollar</option></select><button class="primary-button">Save settings</button></form>`;
-    $('#settings-form').onsubmit=event=>{event.preventDefault();storeSettings.name=$('#store-name').value;storeSettings.email=$('#store-email').value;$('.store-switch strong').textContent=storeSettings.name;notify('Store settings saved.');};
+    $('#settings-form').onsubmit=event=>{event.preventDefault();storeSettings.name=$('#store-name').value;storeSettings.email=$('#store-email').value;notify('Store settings saved.');};
     return;
   }
   let headers, rows;
@@ -174,10 +181,14 @@ function filterSection(query) {
   rows.forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(normalized));
   $('#section-empty').hidden=rows.some(row=>!row.hidden);
 }
+function setSidebarOpen(open){
+  $('#sidebar').classList.toggle('open',open);
+  $('#sidebar-overlay').classList.toggle('open',open);
+  document.body.classList.toggle('sidebar-open',open);
+  $('#sidebar-toggle').setAttribute('aria-expanded',String(open));
+}
 function closeSidebar(){
-  $('#sidebar').classList.remove('open');
-  $('#sidebar-overlay').classList.remove('open');
-  $('#sidebar-toggle').setAttribute('aria-expanded','false');
+  setSidebarOpen(false);
 }
 function navigate(){
   const requested=location.hash.slice(1);
@@ -188,44 +199,23 @@ function navigate(){
     if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   });
   $('#breadcrumb-current').textContent=pages[activePage];
-  document.title='Maison | '+pages[activePage];
+  document.title='Ecommerce System | '+pages[activePage];
   $('#dashboard-page').hidden=activePage!=='dashboard';
   $('#section-page').hidden=activePage==='dashboard';
   if(activePage==='dashboard')renderChart();else renderSection();
   closeSidebar();
   window.scrollTo(0,0);
 }
-function showSearch(){
-  const query=$('#global-search').value.trim().toLowerCase();
-  const results=$('#search-results');
-  if(!query){results.hidden=true;return;}
-  const matches=[
-    ...Object.entries(pages).map(([id,title])=>({id,title,kind:'Page',icon:'grid',action:'page'})),
-    ...products.map(product=>({id:product.id,title:product.name,kind:'Product',icon:'box-seam',action:'product',sku:product.sku})),
-    ...categories.map(category=>({id:category.id,title:category.name,kind:'Category',icon:'collection',action:'category'})),
-    ...customers.map(customer=>({id:customer.id,title:customerName(customer),kind:'Customer',icon:'person',action:'customer',email:customer.email})),
-    ...orders.map(order=>({id:order.id,title:'#'+order.id+' · '+order.customer,kind:'Order',icon:'bag',action:'order'}))
-  ].filter(item=>(item.title+' '+item.kind+' '+(item.sku || '')+' '+(item.email || '')).toLowerCase().includes(query)).slice(0,8);
-  results.innerHTML=matches.length?matches.map(item=>`<button class="search-result" data-search-action="${item.action}" data-search-id="${item.id}"><i class="bi bi-${item.icon}"></i><span>${escapeHTML(item.title)}<small>${item.kind}</small></span></button>`).join(''):'<div class="empty-state">No results found.</div>';
-  results.hidden=false;
-}
-$('#global-search').addEventListener('input',showSearch);
-$('#global-search').addEventListener('focus',showSearch);
-$('#global-search').addEventListener('keydown',event=>{if(event.key==='Enter'){$('.search-result')?.click();event.preventDefault();}if(event.key==='Escape')$('#search-results').hidden=true;});
 document.addEventListener('keydown',event=>{
-  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();$('#global-search').focus();}
   if(event.key==='Escape')closeSidebar();
 });
 document.addEventListener('click',event=>{
-  if(!event.target.closest('.search-wrap'))$('#search-results').hidden=true;
   const period=event.target.closest('[data-period]');
   if(period){activePeriod=Number(period.dataset.period);$('#period-button span').textContent=period.textContent;$$('[data-period]').forEach(button=>button.classList.toggle('active',button===period));renderChart();}
   const order=event.target.closest('[data-order]');
   if(order)showOrder(order.dataset.order);
   const product=event.target.closest('[data-product]');
   if(product){event.preventDefault();showProduct(product.dataset.product);}
-  const result=event.target.closest('[data-search-action]');
-  if(result){$('#search-results').hidden=true;$('#global-search').value='';const {searchAction,searchId}=result.dataset;if(searchAction==='page')location.hash=searchId;else if(searchAction==='product')showProduct(searchId);else if(searchAction==='category')browseCategory(searchId);else if(searchAction==='customer')showCustomerProfile(searchId);else showOrder(searchId);}
 });
 $('#profile-details').addEventListener('click',()=>{
   $('#modal-title').textContent='My profile';
@@ -234,8 +224,14 @@ $('#profile-details').addEventListener('click',()=>{
   modal.show();
 });
 $('#mark-read').addEventListener('click',event=>{event.stopPropagation();notificationsRead=true;renderNotifications();});
-$('#sidebar-toggle').addEventListener('click',()=>{const open=$('#sidebar').classList.toggle('open');$('#sidebar-overlay').classList.toggle('open',open);$('#sidebar-toggle').setAttribute('aria-expanded',String(open));});
+$('#sidebar-toggle').addEventListener('click',()=>{
+  setSidebarOpen(!$('#sidebar').classList.contains('open'));
+});
+$('#sidebar-close').addEventListener('click',closeSidebar);
 $('#sidebar-overlay').addEventListener('click',closeSidebar);
+$('#sidebar').addEventListener('click',event=>{
+  if(event.target.closest('a[href^="#"]')) closeSidebar();
+});
 window.addEventListener('hashchange',navigate);
 let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(activePage==='dashboard')renderChart();if(window.innerWidth>767)closeSidebar();},100);});

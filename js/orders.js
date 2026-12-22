@@ -35,26 +35,26 @@ function makeOrder(id, customer, days, status, payment, method, lines, shipping,
 }
 
 const orders = [
-  makeOrder('MA-1048','Olivia Carter',0,'Delivered','Paid','Credit card',[orderLine('PR-101')],0,0,'18 Linden Avenue, Brooklyn, NY 11201, USA'),
-  makeOrder('MA-1047','James Wilson',0,'Shipped','Paid','Visa',[orderLine('PR-102')],0,0,'42 Willow Lane, Austin, TX 78701, USA'),
-  makeOrder('MA-1046','Sophia Chen',1,'Processing','Paid','PayPal',[orderLine('PR-103',2)],0,0,'7 Park View, Seattle, WA 98101, USA'),
-  makeOrder('MA-1045','Noah Martinez',1,'Pending','Pending','Cash on delivery',[orderLine('PR-104')],0,0,'215 Oak Street, Chicago, IL 60601, USA'),
-  makeOrder('MA-1044','Isabella Ross',2,'Delivered','Paid','Credit card',[orderLine('PR-101',2)],0,0,'16 Magnolia Drive, Boston, MA 02108, USA'),
-  makeOrder('MA-1043','Ethan Brooks',3,'Refunded','Refunded','Debit card',[orderLine('PR-102')],0,0,'34 West Avenue, Denver, CO 80202, USA',2),
-  makeOrder('MA-1042','Amelia Davis',4,'Shipped','Paid','Credit card',[orderLine('PR-103')],0,0,'89 Maple Street, Portland, OR 97201, USA'),
-  makeOrder('MA-1041','Lucas Bennett',5,'Confirmed','Paid','PayPal',[orderLine('PR-105'),orderLine('PR-107')],8.50,10,'52 Birch Road, San Diego, CA 92101, USA'),
-  makeOrder('MA-1040','Mia Thompson',6,'Pending','Pending','Bank transfer',[orderLine('PR-106',1,149)],6.50,0,'6 Elm Court, Phoenix, AZ 85004, USA'),
-  makeOrder('MA-1039','Henry Clark',8,'Delivered','Paid','Visa',[orderLine('PR-108',1,125),orderLine('PR-112')],8.50,5,'63 Sunset Drive, Miami, FL 33131, USA'),
-  makeOrder('MA-1038','Charlotte King',9,'Cancelled','Failed','Credit card',[orderLine('PR-109')],6.50,0,'22 River Road, Dallas, TX 75201, USA',0),
-  makeOrder('MA-1037','Benjamin Reed',11,'Processing','Paid','Debit card',[orderLine('PR-110'),orderLine('PR-107')],0,15,'11 Forest Way, Atlanta, GA 30303, USA'),
-  makeOrder('MA-1036','Ava Morgan',14,'Delivered','Paid','PayPal',[orderLine('PR-105')],8.50,0,'103 Lake Avenue, Minneapolis, MN 55401, USA'),
-  makeOrder('MA-1035','Leo Parker',18,'Confirmed','Pending','Cash on delivery',[orderLine('PR-112'),orderLine('PR-103')],8.50,0,'49 Cedar Lane, Sacramento, CA 95814, USA'),
-  makeOrder('MA-1034','Grace Miller',32,'Cancelled','Pending','Bank transfer',[orderLine('PR-104')],6.50,0,'80 Pearl Street, Hartford, CT 06103, USA',1),
-  makeOrder('MA-1033','William Stone',45,'Delivered','Paid','Credit card',[orderLine('PR-106',1,149),orderLine('PR-107')],0,10,'36 Spring Street, Nashville, TN 37201, USA'),
-  makeOrder('MA-1032','Olivia Carter',52,'Delivered','Paid','Credit card',[orderLine('PR-105'),orderLine('PR-107')],0,15,'18 Linden Avenue, Brooklyn, NY 11201, USA'),
-  makeOrder('MA-1031','Isabella Ross',61,'Delivered','Paid','PayPal',[orderLine('PR-110'),orderLine('PR-112')],8.50,0,'16 Magnolia Drive, Boston, MA 02108, USA'),
-  makeOrder('MA-1030','James Wilson',74,'Delivered','Paid','Visa',[orderLine('PR-108')],0,10,'42 Willow Lane, Austin, TX 78701, USA'),
-  makeOrder('MA-1029','Ava Morgan',92,'Delivered','Paid','PayPal',[orderLine('PR-101'),orderLine('PR-103')],0,0,'103 Lake Avenue, Minneapolis, MN 55401, USA')
+  makeOrder('EC-1048','Olivia Carter',0,'Delivered','Paid','Credit card',[orderLine('PR-101')],0,0,'18 Linden Avenue, Brooklyn, NY 11201, USA'),
+  makeOrder('EC-1047','James Wilson',0,'Shipped','Paid','Visa',[orderLine('PR-102')],0,0,'42 Willow Lane, Austin, TX 78701, USA'),
+  makeOrder('EC-1046','Sophia Chen',1,'Processing','Paid','PayPal',[orderLine('PR-103',2)],0,0,'7 Park View, Seattle, WA 98101, USA'),
+  makeOrder('EC-1045','Noah Martinez',1,'Pending','Pending','Cash on delivery',[orderLine('PR-104')],0,0,'215 Oak Street, Chicago, IL 60601, USA'),
+  makeOrder('EC-1044','Isabella Ross',2,'Delivered','Paid','Credit card',[orderLine('PR-101',2)],0,0,'16 Magnolia Drive, Boston, MA 02108, USA'),
+  makeOrder('EC-1043','Ethan Brooks',3,'Refunded','Refunded','Debit card',[orderLine('PR-102')],0,0,'34 West Avenue, Denver, CO 80202, USA',2),
+  makeOrder('EC-1042','Amelia Davis',4,'Shipped','Paid','Credit card',[orderLine('PR-103')],0,0,'89 Maple Street, Portland, OR 97201, USA'),
+  makeOrder('EC-1041','Lucas Bennett',5,'Confirmed','Paid','PayPal',[orderLine('PR-105'),orderLine('PR-107')],8.50,10,'52 Birch Road, San Diego, CA 92101, USA'),
+  makeOrder('EC-1040','Mia Thompson',6,'Pending','Pending','Bank transfer',[orderLine('PR-106',1,149)],6.50,0,'6 Elm Court, Phoenix, AZ 85004, USA'),
+  makeOrder('EC-1039','Henry Clark',8,'Delivered','Paid','Visa',[orderLine('PR-108',1,125),orderLine('PR-112')],8.50,5,'63 Sunset Drive, Miami, FL 33131, USA'),
+  makeOrder('EC-1038','Charlotte King',9,'Cancelled','Failed','Credit card',[orderLine('PR-109')],6.50,0,'22 River Road, Dallas, TX 75201, USA',0),
+  makeOrder('EC-1037','Benjamin Reed',11,'Processing','Paid','Debit card',[orderLine('PR-110'),orderLine('PR-107')],0,15,'11 Forest Way, Atlanta, GA 30303, USA'),
+  makeOrder('EC-1036','Ava Morgan',14,'Delivered','Paid','PayPal',[orderLine('PR-105')],8.50,0,'103 Lake Avenue, Minneapolis, MN 55401, USA'),
+  makeOrder('EC-1035','Leo Parker',18,'Confirmed','Pending','Cash on delivery',[orderLine('PR-112'),orderLine('PR-103')],8.50,0,'49 Cedar Lane, Sacramento, CA 95814, USA'),
+  makeOrder('EC-1034','Grace Miller',32,'Cancelled','Pending','Bank transfer',[orderLine('PR-104')],6.50,0,'80 Pearl Street, Hartford, CT 06103, USA',1),
+  makeOrder('EC-1033','William Stone',45,'Delivered','Paid','Credit card',[orderLine('PR-106',1,149),orderLine('PR-107')],0,10,'36 Spring Street, Nashville, TN 37201, USA'),
+  makeOrder('EC-1032','Olivia Carter',52,'Delivered','Paid','Credit card',[orderLine('PR-105'),orderLine('PR-107')],0,15,'18 Linden Avenue, Brooklyn, NY 11201, USA'),
+  makeOrder('EC-1031','Isabella Ross',61,'Delivered','Paid','PayPal',[orderLine('PR-110'),orderLine('PR-112')],8.50,0,'16 Magnolia Drive, Boston, MA 02108, USA'),
+  makeOrder('EC-1030','James Wilson',74,'Delivered','Paid','Visa',[orderLine('PR-108')],0,10,'42 Willow Lane, Austin, TX 78701, USA'),
+  makeOrder('EC-1029','Ava Morgan',92,'Delivered','Paid','PayPal',[orderLine('PR-101'),orderLine('PR-103')],0,0,'103 Lake Avenue, Minneapolis, MN 55401, USA')
 ];
 
 const orderState = {query:'',status:'',payment:'',date:'',specificDate:'',sort:'newest',page:1,pageSize:8};
@@ -290,7 +290,7 @@ function applyOrderTransition(id,status) {
 
 function printOrderSummary(order) {
   const output=$('#order-print');
-  output.innerHTML=`<article class="printed-order"><div class="print-header"><div><strong class="print-brand">maison.</strong><p>Maison Atelier</p></div><div><h1>Order summary</h1><p>#${order.id} · ${orderDateLabel(order)}</p></div></div><div class="order-detail-grid"><section><h2>Order information</h2>${detailRow('Order status',escapeHTML(order.status))}${detailRow('Payment status',escapeHTML(order.payment))}</section><section><h2>Customer information</h2><p>${escapeHTML(order.customer)}<br>${escapeHTML(order.email)}<br>${escapeHTML(order.phone)}<br>${escapeHTML(order.address)}</p></section></div><h2>Ordered products</h2>${orderLineTable(order,true)}<h2>Payment summary</h2>${orderPaymentSummary(order)}<p class="print-footer">Maison Atelier · Order #${order.id}</p></article>`;
+  output.innerHTML=`<article class="printed-order"><div class="print-header"><div><strong class="print-brand">Ecommerce System</strong><p>Ecommerce System</p></div><div><h1>Order summary</h1><p>#${order.id} · ${orderDateLabel(order)}</p></div></div><div class="order-detail-grid"><section><h2>Order information</h2>${detailRow('Order status',escapeHTML(order.status))}${detailRow('Payment status',escapeHTML(order.payment))}</section><section><h2>Customer information</h2><p>${escapeHTML(order.customer)}<br>${escapeHTML(order.email)}<br>${escapeHTML(order.phone)}<br>${escapeHTML(order.address)}</p></section></div><h2>Ordered products</h2>${orderLineTable(order,true)}<h2>Payment summary</h2>${orderPaymentSummary(order)}<p class="print-footer">Ecommerce System · Order #${order.id}</p></article>`;
   document.body.classList.add('order-printing');
   window.addEventListener('afterprint',()=>{
     document.body.classList.remove('order-printing');

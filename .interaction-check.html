@@ -1,0 +1,26 @@
+<!doctype html><title>Interaction check</title><pre id="out">Checking…</pre><script>window.onerror=(message)=>{document.querySelector('#out').textContent='ERROR '+message};window.onunhandledrejection=e=>{document.querySelector('#out').textContent='REJECTION '+e.reason}</script><iframe id="admin" src="index.html?interaction=1#dashboard" width="390" height="780" style="position:absolute;left:-9999px"></iframe><iframe id="shop" src="shop.html?interaction=1#home" width="390" height="780" style="position:absolute;left:-9999px"></iframe><script>
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+setTimeout(async()=>{
+  const a=admin.contentWindow,s=shop.contentWindow,results=[];
+  const check=(label,ok)=>results.push((ok?'PASS ':'FAIL ')+label);
+  const go=async(w,hash)=>{w.location.hash=hash;await pause(90)};
+  check('Admin icon-only theme',!!a.document.querySelector('[data-theme-toggle] i')&&!a.document.querySelector('[data-theme-label]'));
+  a.document.querySelector('#sidebar-toggle').click();check('Admin mobile sidebar',a.document.querySelector('#sidebar').classList.contains('open'));a.document.querySelector('#sidebar-close').click();
+  for(const page of ['dashboard','products','categories','orders','customers','inventory','discounts','settings']){await go(a,page);check('Admin '+page,!!a.document.querySelector('.page-heading h1')&&a.document.title.includes(page[0].toUpperCase()+page.slice(1)))}
+  await go(a,'products');a.document.querySelector('[data-catalog-action="add-product"]').click();check('Add product modal',!!a.document.querySelector('#product-form'));a.bootstrap.Modal.getInstance(a.document.querySelector('#catalog-modal'))?.hide();
+  await go(a,'categories');a.document.querySelector('[data-catalog-action="add-category"]').click();check('Add category modal',!!a.document.querySelector('#category-form'));a.bootstrap.Modal.getInstance(a.document.querySelector('#catalog-modal'))?.hide();
+  await go(a,'orders');a.document.querySelector('[data-order]').click();check('Order details',!!a.document.querySelector('#order-modal .order-detail-section'));a.bootstrap.Modal.getInstance(a.document.querySelector('#order-modal'))?.hide();
+  await go(a,'customers');a.document.querySelector('[data-customer-action="add"]').click();check('Add customer modal',!!a.document.querySelector('#customer-form'));a.bootstrap.Modal.getInstance(a.document.querySelector('#customer-modal'))?.hide();
+  await go(a,'inventory');a.document.querySelector('[data-merch="stock-detail"]').click();check('Stock details',!!a.document.querySelector('#merch-modal .merch-product-head'));a.bootstrap.Modal.getInstance(a.document.querySelector('#merch-modal'))?.hide();
+  await go(a,'discounts');a.document.querySelector('[data-merch="discount-add"]').click();check('Add discount modal',!!a.document.querySelector('#promo-form'));a.bootstrap.Modal.getInstance(a.document.querySelector('#merch-modal'))?.hide();
+  await go(a,'settings');check('Settings form',!!a.document.querySelector('#settings-form'));
+  check('Shop icon-only theme',!!s.document.querySelector('[data-theme-toggle] i')&&!s.document.querySelector('[data-theme-label]'));
+  s.document.querySelector('#store-menu-toggle').click();check('Shop mobile menu',s.document.querySelector('#store-nav').classList.contains('open'));s.document.querySelector('#store-menu-close').click();
+  s.document.querySelector('#store-search-toggle').click();check('Shop search panel',!s.document.querySelector('#store-search-panel').hidden);
+  for(const page of ['home','shop','categories','new','collections','wishlist','cart','login','register']){await go(s,page);check('Shop '+page,!!s.document.querySelector('#store-main').textContent.trim())}
+  await go(s,'shop');s.document.querySelector('[data-action="quick"]').click();await pause(350);check('Quick view modal',s.document.querySelector('#quick-modal').classList.contains('show'));s.bootstrap.Modal.getInstance(s.document.querySelector('#quick-modal'))?.hide();s.document.querySelector('[data-action="add"]').click();check('Add to cart',s.document.querySelector('#cart-count').textContent==='1');await go(s,'cart');check('Cart item',!!s.document.querySelector('.cart-row'));await go(s,'checkout');check('Checkout form',!!s.document.querySelector('#checkout-form'));
+  await go(s,'shop');s.document.querySelector('#store-search-toggle').click();s.document.querySelector('#store-search-input').value='watch';s.document.querySelector('#store-search-panel').requestSubmit();check('Header search on Shop',s.document.querySelectorAll('.product-card').length===1);s.document.querySelector('[data-action="reset-filters"]').click();
+  s.document.querySelector('[data-action="quick"][data-id="PR-109"]').click();await pause(350);check('Sold-out quick view',s.document.querySelector('#quick-body [data-action="quick-add"]').disabled);s.bootstrap.Modal.getInstance(s.document.querySelector('#quick-modal'))?.hide();
+  document.querySelector('#out').textContent=results.join('\n');
+},1600);
+</script>
