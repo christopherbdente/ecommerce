@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Maison | Store Dashboard</title>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="stylesheet" href="css/orders.css">
+  <link rel="stylesheet" href="css/customers.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" aria-label="Maison dashboard">
+        <span class="brand-mark"><i class="bi bi-flower1"></i></span>
+        <span><strong>maison<span class="brand-period">.</span></strong><small>STORE MANAGEMENT</small></span>
+      </a>
+      <div class="store-switch">
+        <div class="store-avatar">M</div>
+        <div><strong>Maison Atelier</strong><small>Flagship store</small></div>
+        <button class="icon-button store-selector" aria-label="Store information" data-bs-toggle="dropdown"><i class="bi bi-chevron-expand"></i></button>
+        <ul class="dropdown-menu"><li><span class="dropdown-item-text"><i class="bi bi-check2 me-2"></i>Maison Atelier</span></li></ul>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="sidebar-nav">
+        <a href="#dashboard" data-page="dashboard" class="nav-item active" aria-current="page"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+        <a href="#products" data-page="products" class="nav-item"><i class="bi bi-box-seam"></i><span>Products</span></a>
+        <a href="#categories" data-page="categories" class="nav-item"><i class="bi bi-collection"></i><span>Categories</span></a>
+        <a href="#orders" data-page="orders" class="nav-item"><i class="bi bi-bag"></i><span>Orders</span><span class="nav-count" id="order-count">4</span></a>
+        <a href="#customers" data-page="customers" class="nav-item"><i class="bi bi-people"></i><span>Customers</span></a>
+        <a href="#inventory" data-page="inventory" class="nav-item"><i class="bi bi-boxes"></i><span>Inventory</span></a>
+        <a href="#discounts" data-page="discounts" class="nav-item"><i class="bi bi-tag"></i><span>Discounts</span></a>
+      </nav>
+      <div class="nav-label settings-label">PREFERENCES</div>
+      <nav class="sidebar-nav"><a href="#settings" data-page="settings" class="nav-item"><i class="bi bi-gear"></i><span>Settings</span></a></nav>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span><span>Store is live</span><i class="bi bi-arrow-up-right"></i>
+      </div>
+    </aside>
+    <button class="sidebar-overlay" id="sidebar-overlay" aria-label="Close navigation"></button>
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="icon-button menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar"><i class="bi bi-list"></i></button>
+          <div class="breadcrumb-line"><span>Workspace</span><i class="bi bi-chevron-right"></i><strong id="breadcrumb-current">Dashboard</strong></div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-wrap">
+            <i class="bi bi-search"></i><input id="global-search" type="search" placeholder="Search anything..." aria-label="Search store" autocomplete="off"><kbd>⌘ K</kbd>
+            <div id="search-results" class="search-results" hidden></div>
+          </div>
+          <div class="dropdown">
+            <button class="icon-button notification-button" id="notification-button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications"><i class="bi bi-bell"></i><span class="notification-dot"></span></button>
+            <div class="dropdown-menu dropdown-menu-end notification-menu"><div class="dropdown-heading"><strong>Notifications</strong><button class="text-button" id="mark-read">Mark all read</button></div><div id="notification-list"></div></div>
+          </div>
+          <span class="header-divider"></span>
+          <div class="dropdown">
+            <button class="profile-button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu"><span class="avatar profile-avatar">AL</span><span class="profile-text"><strong>Alex Laurent</strong><small>Store owner</small></span><i class="bi bi-chevron-down"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" id="profile-details"><i class="bi bi-person me-2"></i>My profile</button></li><li><a class="dropdown-item" href="#settings"><i class="bi bi-gear me-2"></i>Store settings</a></li></ul>
+          </div>
+        </div>
+      </header>
+      <main id="main-content">
+        <section id="dashboard-page">
+          <div class="page-heading">
+            <div><div class="eyebrow">STORE OVERVIEW</div><h1>Dashboard</h1><p>Here's what's happening with your store today.</p></div>
+            <div class="date-display"><i class="bi bi-calendar3"></i><time id="current-date"></time></div>
+          </div>
+          <div class="metrics-grid" id="metrics"></div>
+          <div class="analytics-grid">
+            <section class="panel revenue-panel">
+              <div class="panel-heading"><div><h2>Sales analytics</h2><p>Track your revenue over time</p></div><div class="dropdown"><button class="filter-button" id="period-button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-calendar4"></i><span>Last 30 days</span><i class="bi bi-chevron-down"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" data-period="7">Last 7 days</button></li><li><button class="dropdown-item active" data-period="30">Last 30 days</button></li><li><button class="dropdown-item" data-period="365">Last 12 months</button></li></ul></div></div>
+              <div class="revenue-summary"><div><div class="value-label">Total sales</div><div class="revenue-value" id="revenue-value">$84,256.80</div></div><span class="trend positive" id="revenue-trend"><i class="bi bi-arrow-up-right"></i> 12.8%</span><div class="chart-legend"><span><i class="legend-current"></i> Revenue</span><span><i class="legend-previous"></i> Previous period</span></div></div>
+              <div class="chart-container" id="revenue-chart" aria-label="Revenue trend chart"></div>
+            </section>
+            <section class="panel performance-panel">
+              <div class="panel-heading"><div><h2>Order performance</h2><p>Breakdown by order status</p></div><i class="bi bi-bar-chart-line performance-icon"></i></div>
+              <div class="donut-wrap"><div class="donut" id="order-donut"><div class="donut-center"><strong id="donut-total">1,248</strong><span>Total orders</span></div></div></div>
+              <div id="order-legend" class="order-legend"></div>
+            </section>
+          </div>
+          <div class="details-grid">
+            <section class="panel orders-panel">
+              <div class="panel-heading"><div><h2>Recent orders</h2><p>Manage your latest customer orders</p></div><a class="outline-button" href="#orders">View all <i class="bi bi-arrow-right"></i></a></div>
+              <div class="table-responsive"><table class="order-table"><thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Date</th><th>Amount</th><th>Payment status</th><th>Order status</th><th><span class="visually-hidden">Action</span></th></tr></thead><tbody id="recent-orders"></tbody></table></div>
+            </section>
+            <section class="panel products-panel">
+              <div class="panel-heading"><div><h2>Best-selling products</h2><p>Top products by units sold</p></div><a class="icon-button" href="#products" aria-label="View all products"><i class="bi bi-arrow-up-right"></i></a></div>
+              <div class="product-list" id="best-products"></div>
+              <a class="product-footer" href="#products">View all products <i class="bi bi-arrow-right"></i></a>
+            </section>
+          </div>
+          <footer class="main-footer"><span>© <span id="year"></span> Maison Atelier</span><span>Store dashboard</span></footer>
+        </section>
+        <section id="section-page" hidden></section>
+      </main>
+    </div>
+  </div>
+  <div class="modal fade" id="detail-modal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="modal-title"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body" id="modal-body"></div><div class="modal-footer" id="modal-footer"></div></div></div></div>
+  <div class="modal fade" id="catalog-modal" tabindex="-1" aria-labelledby="catalog-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header catalog-modal-header"><div><h2 class="modal-title" id="catalog-modal-title"></h2><p id="catalog-modal-description"></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body" id="catalog-modal-body"></div>
+        <div class="modal-footer" id="catalog-modal-footer"></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="order-modal" tabindex="-1" aria-labelledby="order-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+      <div class="modal-content">
+        <div class="modal-header order-modal-header"><div><h2 class="modal-title" id="order-modal-title"></h2><p id="order-modal-subtitle"></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body" id="order-modal-body"></div>
+        <div class="modal-footer order-modal-footer" id="order-modal-footer"></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="customer-modal" tabindex="-1" aria-labelledby="customer-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+      <div class="modal-content">
+        <div class="modal-header customer-modal-header"><div><h2 class="modal-title" id="customer-modal-title"></h2><p id="customer-modal-subtitle"></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body" id="customer-modal-body"></div>
+        <div class="modal-footer customer-modal-footer" id="customer-modal-footer"></div>
+      </div>
+    </div>
+  </div>
+  <div id="order-print"></div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div class="toast" id="app-toast" role="status" aria-live="polite"><div class="toast-body"><i class="bi bi-check-circle me-2"></i><span id="toast-message"></span><button type="button" class="btn-close ms-auto" data-bs-dismiss="toast" aria-label="Close"></button></div></div></div>
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/customers.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
