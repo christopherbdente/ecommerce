@@ -116,6 +116,8 @@ html[data-app="admin"][data-theme="dark"] :is(.status,.badge,.customer-status-bu
 html[data-app="admin"][data-theme="dark"] :is(.modal-header,.modal-footer,.dropdown-heading) { border-color:var(--line); }
 html[data-app="admin"][data-theme="dark"] .btn-close { filter:invert(1) grayscale(1); }
 html[data-app="admin"][data-theme="dark"] .donut-center { background:#242624; }
+html[data-app="admin"][data-theme="dark"] .order-donut>div { background:#242624; }
+html[data-app="admin"][data-theme="dark"] .customer-activity-bar { background:#42443c; }
 html[data-app="admin"][data-theme="dark"] .chart-container { color:var(--muted); }
 html[data-app="admin"][data-theme="dark"] .sidebar-footer { background:#2d302a; }
 

@@ -99,6 +99,7 @@ function renderChart() {
   $('#order-donut').style.background='conic-gradient('+segments.join(',')+')';
   $('#donut-total').textContent=number(total);
   $('#order-legend').innerHTML=orderStatuses.map((status,index)=>`<div class="order-legend-item"><i class="legend-dot" style="background:${colors[index]}"></i><span>${status}</span><strong>${Math.round(period.counts[index]/total*100)}%</strong></div>`).join('');
+  window.pageMotion?.chart(chart,$('#revenue-value'),period.revenue);
 }
 
 function orderRow(order) {
@@ -204,6 +205,7 @@ function navigate(){
   $('#section-page').hidden=activePage==='dashboard';
   if(activePage==='dashboard')renderChart();else renderSection();
   closeSidebar();
+  window.pageMotion?.reveal(activePage==='dashboard'?$('#dashboard-page'):$('#section-page'));
   window.scrollTo(0,0);
 }
 document.addEventListener('keydown',event=>{

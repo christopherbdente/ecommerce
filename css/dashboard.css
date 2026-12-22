@@ -248,6 +248,10 @@ button:active {
   font-size:12px;
 }
 
+.sidebar-footer:hover {
+  color:var(--ink);
+}
+
 .status-dot {
   width:8px;
   height:8px;
